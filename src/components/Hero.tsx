@@ -1,70 +1,26 @@
-import { useEffect, useRef } from "react";
 import { useApp } from "../context/AppContext";
-
-declare global {
-  interface Window {
-    THREE?: any;
-    initCatScene?: () => boolean;
-    __catStarted?: boolean;
-  }
-}
-
-function loadScript(src: string) {
-  return new Promise<void>((res, rej) => {
-    if (document.querySelector(`script[data-src="${src}"]`)) return res();
-    const s = document.createElement("script");
-    s.src = src;
-    s.dataset.src = src;
-    s.onload = () => res();
-    s.onerror = rej;
-    document.head.appendChild(s);
-  });
-}
+import CatCanvas from "./CatCanvas";
 
 export default function Hero() {
   const { t } = useApp();
-  const started = useRef(false);
-
-  useEffect(() => {
-    // Guard against double-run (React StrictMode). Do NOT cancel the init
-    // polling on cleanup — the cat scene has its own __catStarted guard, and
-    // aborting here previously stopped the scene from ever starting.
-    if (started.current) return;
-    started.current = true;
-    (async () => {
-      try {
-        if (!window.THREE) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
-        if (!(window.THREE && window.THREE.GLTFLoader)) await loadScript("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js");
-        if (!window.initCatScene) await loadScript("/cat-scene.js");
-        let tries = 0;
-        const tick = () => {
-          if (window.initCatScene && window.initCatScene()) return;
-          if (tries++ < 200) setTimeout(tick, 60);
-        };
-        tick();
-      } catch (e) {
-        console.warn("[cat] load failed", e);
-      }
-    })();
-  }, []);
 
   const ctaPrimary: React.CSSProperties = {
     fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, fontSize: 15,
-    padding: "14px 26px", borderRadius: 999, background: "var(--accent)",
+    padding: "14px var(--hero-button-padding, 26px)", borderRadius: 999, background: "var(--accent)",
     color: "var(--on-accent)", display: "inline-flex", alignItems: "center", gap: 8,
     boxShadow: "0 8px 30px var(--glow-a)", transition: "transform .18s, box-shadow .25s",
   };
   const ctaSecondary: React.CSSProperties = {
     fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, fontSize: 15,
-    padding: "14px 26px", borderRadius: 999, border: "1px solid rgba(255,255,255,.14)",
+    padding: "14px var(--hero-button-padding, 26px)", borderRadius: 999, border: "1px solid rgba(255,255,255,.14)",
     color: "#eef2fb", background: "rgba(255,255,255,.02)", display: "inline-flex",
     alignItems: "center", gap: 8, transition: "transform .18s, border-color .2s, color .2s",
   };
 
   return (
-    <header id="top" style={{ position: "relative", minHeight: "100svh", display: "flex", alignItems: "center", overflow: "hidden", zIndex: 1 }}>
-      <canvas id="cat-canvas" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", zIndex: 0 }} />
-      <div style={{ position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none", background: "linear-gradient(90deg, rgba(12,15,23,.95) 0%, rgba(12,15,23,.58) 42%, transparent 74%), linear-gradient(0deg, #0c0f17 2%, transparent 34%)" }} />
+    <header id="top" className="hero-section">
+      <CatCanvas mode="laptop" className="cat-canvas" />
+      <div className="hero-shade" aria-hidden="true" />
       <div style={{ position: "relative", zIndex: 2, maxWidth: 1140, margin: "0 auto", padding: "0 24px", width: "100%" }}>
         <div style={{ maxWidth: 660 }}>
           <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, letterSpacing: "1px", color: "var(--accent2)", marginBottom: 20, display: "inline-flex", alignItems: "center", gap: 10 }}>

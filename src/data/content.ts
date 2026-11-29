@@ -8,9 +8,6 @@ export const CONFIG = {
 
 export const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
 
-// Spline robot scene from the integration prompt
-export const SPLINE_SCENE = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
-
 export const PROJECTS = [
   { name: "Lievda", image: "/projects/lievda.jpeg", tags: ["Web", "Mobile", "UX"] },
   { name: "Pixel Room", image: "/projects/pixelroom.png", tags: ["Web", "Pixel Art", "Interactivo"] },

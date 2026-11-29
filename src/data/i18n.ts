@@ -6,8 +6,8 @@ export interface Dict {
   about: { tag: string; title: string; p1: string; p2: string; facts: { k: string; v: string }[] };
   langs: { tag: string; title: string; sub: string; cats: { c1: string; c2: string; c3: string; c4: string } };
   services: { tag: string; title: string; sub: string; items: { title: string; desc: string }[] };
-  projects: { tag: string; title: string; sub: string; featuredLabel: string; viewLabel: string; descs: string[] };
-  contact: { tag: string; title: string; intro: string; robotKicker: string; robotTitle: string; robotDesc: string; show3D: string; pause3D: string };
+  projects: { tag: string; title: string; sub: string; featuredLabel: string; viewLabel: string; expandLabel: string; closePreview: string; descs: string[] };
+  contact: { tag: string; title: string; intro: string };
   footer: { made: string; and: string; catcredit: string };
 }
 
@@ -49,6 +49,7 @@ export const I18N: Record<Lang, Dict> = {
       tag: "Proyectos", title: "Trabajo seleccionado",
       sub: "Una selección de productos y prototipos, del backend al IoT.",
       featuredLabel: "Destacado", viewLabel: "Ver proyecto",
+      expandLabel: "Ampliar imagen", closePreview: "Cerrar imagen",
       descs: [
         "Aplicación web y mobile para conectar recuerdos con tu pareja.",
         "Proyecto web experimental con una experiencia visual interactiva en base a pixel art.",
@@ -65,11 +66,6 @@ export const I18N: Record<Lang, Dict> = {
     contact: {
       tag: "Contacto", title: "Trabajemos juntos",
       intro: "¿Tienes una idea de producto o un proyecto que necesita arquitectura seria? Escríbeme y conversamos. Respondo rápido.",
-      robotKicker: "Hablemos",
-      robotTitle: "¿Construimos algo juntos?",
-      robotDesc: "Escríbeme por el canal que prefieras. Traigo tus ideas a la vida con backend sólido, buen diseño y un toque de 3D.",
-      show3D: "Ver robot en 3D",
-      pause3D: "Cerrar 3D",
     },
     footer: { made: "Hecho con", and: "y", catcredit: "Gato 3D: “Toon Cat FREE” de" },
   },
@@ -110,6 +106,7 @@ export const I18N: Record<Lang, Dict> = {
       tag: "Projects", title: "Selected work",
       sub: "A selection of products and prototypes, from backend to IoT.",
       featuredLabel: "Featured", viewLabel: "View project",
+      expandLabel: "Enlarge image", closePreview: "Close image",
       descs: [
         "Web and mobile application for connecting memories with your partner.",
         "Experimental web project with an interactive visual experience based on pixel art.",
@@ -126,11 +123,6 @@ export const I18N: Record<Lang, Dict> = {
     contact: {
       tag: "Contact", title: "Let's work together",
       intro: "Got a product idea or a project that needs serious architecture? Drop me a line and let's talk. I reply fast.",
-      robotKicker: "Say hi",
-      robotTitle: "Shall we build something?",
-      robotDesc: "Reach out on whichever channel you like. I bring ideas to life with solid backend, good design and a touch of 3D.",
-      show3D: "View robot in 3D",
-      pause3D: "Close 3D",
     },
     footer: { made: "Made with", and: "and", catcredit: "3D cat: “Toon Cat FREE” by" },
   },

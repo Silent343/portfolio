@@ -1,10 +1,13 @@
-import { ArrowUpRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowUpRight, Maximize2, X } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { CONFIG, PROJECTS } from "../data/content";
 import SectionHead, { containerStyle, sectionStyle } from "./SectionHead";
 
 export default function Projects() {
   const { t } = useApp();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [preview, setPreview] = useState<(typeof PROJECTS)[number] | null>(null);
 
   return (
     <section id="projects" style={sectionStyle}>
@@ -13,14 +16,10 @@ export default function Projects() {
 
         <div className="projects-grid">
           {PROJECTS.map((proj, i) => (
-            <a
+            <article
               key={proj.name}
-              href={proj.url ?? CONFIG.github}
-              target="_blank"
-              rel="noopener noreferrer"
               data-reveal
               className="proj-card"
-              aria-label={`${t.projects.viewLabel}: ${proj.name}`}
               style={{
                 display: "flex", flexDirection: "column", color: "inherit",
                 border: "1px solid rgba(255,255,255,.1)", borderRadius: 20, overflow: "hidden",
@@ -32,9 +31,9 @@ export default function Projects() {
                 <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: ".82rem", color: "#5b6480", letterSpacing: 1 }}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="proj-arrow" style={{ color: "var(--accent)", display: "inline-flex", transition: "transform .25s" }}>
-                  <ArrowUpRight size={18} strokeWidth={2} />
-                </span>
+                <a className="proj-link" href={proj.url ?? CONFIG.github} target="_blank" rel="noopener noreferrer" aria-label={`${t.projects.viewLabel}: ${proj.name}`}>
+                  <ArrowUpRight className="proj-arrow" size={18} aria-hidden="true" />
+                </a>
               </div>
 
               <div
@@ -45,7 +44,13 @@ export default function Projects() {
                   background: "#0e1420", marginBottom: 18,
                 }}
               >
-                <img src={proj.image} alt={`Preview de ${proj.name}`} loading="lazy" />
+                <img src={proj.image} alt={proj.name} loading="lazy" decoding="async" />
+                <button className="proj-expand" type="button" aria-haspopup="dialog" aria-label={`${t.projects.expandLabel}: ${proj.name}`} title={t.projects.expandLabel} onClick={() => {
+                  setPreview(proj);
+                  dialog.current?.showModal();
+                }}>
+                  <Maximize2 size={20} aria-hidden="true" />
+                </button>
               </div>
 
               <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, fontSize: "1.3rem", color: "#eef2fb", marginBottom: 10 }}>
@@ -60,9 +65,20 @@ export default function Projects() {
                   </span>
                 ))}
               </div>
-            </a>
+            </article>
           ))}
         </div>
+        <dialog ref={dialog} className="project-preview" aria-label={preview?.name ?? t.projects.expandLabel} onClose={() => setPreview(null)} onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}>
+          <div className="project-preview-panel">
+            <div className="project-preview-bar">
+              <h3>{preview?.name}</h3>
+              <button type="button" autoFocus aria-label={t.projects.closePreview} onClick={() => dialog.current?.close()}><X size={22} aria-hidden="true" /></button>
+            </div>
+            {preview && <img src={preview.image} alt={preview.name} />}
+          </div>
+        </dialog>
       </div>
     </section>
   );

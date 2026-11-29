@@ -1,8 +1,8 @@
-interface Props { num: string; tag: string; title: string; sub?: string; }
+interface Props { num: string; tag: string; title: string; sub?: string; reveal?: boolean; }
 
-export default function SectionHead({ num, tag, title, sub }: Props) {
+export default function SectionHead({ num, tag, title, sub, reveal = true }: Props) {
   return (
-    <div data-reveal style={{ maxWidth: 640, marginBottom: 44 }}>
+    <div data-reveal={reveal ? "" : undefined} style={{ maxWidth: 640, marginBottom: 44 }}>
       <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 12, letterSpacing: 2, textTransform: "uppercase", color: "var(--accent)", display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
         <span style={{ color: "#5b6480" }}>{num}</span>{tag}
       </div>
