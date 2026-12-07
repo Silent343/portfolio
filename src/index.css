@@ -280,7 +280,8 @@ body:has(.project-preview[open]) { overflow: hidden; }
   object-position: center;
   transition: transform .35s ease;
 }
-.proj-card:hover .proj-thumb img { transform: scale(1.035); }
+.proj-thumb-full img { object-fit: contain; }
+.proj-card:hover .proj-thumb:not(.proj-thumb-full) img { transform: scale(1.035); }
 @media (max-width: 1040px) {
   .projects-grid .proj-card { flex-basis: calc((100% - 22px) / 2); }
 }

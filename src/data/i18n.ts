@@ -61,6 +61,7 @@ export const I18N: Record<Lang, Dict> = {
         "Aplicación de Retrieval-Augmented Generation para consultar documentos con respuestas basadas en contexto relevante.",
         "Estación de trabajo nativa de anatomía cardíaca 3D, controlable con manos, mouse o teclado.",
         "Visualizador arquitectónico 3D interactivo con controles de órbita, rotación y zoom.",
+        "Aplicación para Windows con un menú radial en el Explorador para convertir archivos y acceder a herramientas según su formato.",
       ],
     },
     contact: {
@@ -118,6 +119,7 @@ export const I18N: Record<Lang, Dict> = {
         "Retrieval-Augmented Generation application for querying documents with context-grounded answers.",
         "Native 3D cardiac-anatomy workstation controllable with hands, mouse, or keyboard.",
         "Interactive 3D architectural viewer with orbit, rotation, and zoom controls.",
+        "Windows app with a radial menu in File Explorer for converting files and accessing tools based on their format.",
       ],
     },
     contact: {

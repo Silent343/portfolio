@@ -28,6 +28,13 @@ export const PROJECTS = [
     image: "/projects/ark.png",
     tags: ["3D", "Arquitectura", "Interactivo"],
   },
+  {
+    name: "Órbita",
+    image: "/projects/orbita.png",
+    fullImage: true,
+    tags: ["C#", ".NET 10", "WinUI 3"],
+    url: "https://github.com/Silent343/Orbita",
+  },
 ];
 
 export const TOOLGROUPS: { cat: "c1" | "c2" | "c3" | "c4"; items: [string, string, boolean?][] }[] = [

@@ -37,7 +37,7 @@ export default function Projects() {
               </div>
 
               <div
-                className="proj-thumb"
+                className={proj.fullImage ? "proj-thumb proj-thumb-full" : "proj-thumb"}
                 style={{
                   position: "relative", width: "100%", aspectRatio: "16 / 10", borderRadius: 12,
                   overflow: "hidden", border: "1px solid rgba(255,255,255,.07)",
